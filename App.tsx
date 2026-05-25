@@ -2,8 +2,8 @@ import type { LegendListRef } from "@legendapp/list";
 
 import { MenuView } from "@expo/ui/community/menu";
 import { KeyboardChatLegendList } from "@legendapp/list/keyboard-chat";
-import { useMemo, useRef, useState } from "react";
-import { SafeAreaView, StyleSheet, Switch, Text, View } from "react-native";
+import { useMemo, useRef } from "react";
+import { SafeAreaView, StyleSheet, Text, View } from "react-native";
 import { KeyboardProvider } from "react-native-keyboard-controller";
 import { useSharedValue } from "react-native-reanimated";
 
@@ -31,8 +31,6 @@ function makeMessages(n: number): Msg[] {
 }
 
 export default function App() {
-  // Flip this OFF and the overlap disappears — that is the whole report.
-  const [useMenu, setUseMenu] = useState(true);
   const data = useMemo(() => makeMessages(120), []);
   const listRef = useRef<LegendListRef>(null);
   // KeyboardChatLegendList forwards this to its KeyboardChatScrollView.
@@ -53,17 +51,13 @@ export default function App() {
     );
     return (
       <View style={styles.userRow}>
-        {useMenu ? (
-          <MenuView
-            shouldOpenOnLongPress
-            actions={[{ id: "copy", title: "Copy" }]}
-            onPressAction={() => {}}
-          >
-            {bubble}
-          </MenuView>
-        ) : (
-          bubble
-        )}
+        <MenuView
+          shouldOpenOnLongPress
+          actions={[{ id: "copy", title: "Copy" }]}
+          onPressAction={() => {}}
+        >
+          {bubble}
+        </MenuView>
       </View>
     );
   };
@@ -71,10 +65,6 @@ export default function App() {
   return (
     <KeyboardProvider>
       <SafeAreaView style={styles.root}>
-        <View style={styles.toolbar}>
-          <Text style={styles.toolbarText}>Wrap user rows in @expo/ui MenuView</Text>
-          <Switch value={useMenu} onValueChange={setUseMenu} />
-        </View>
         <KeyboardChatLegendList
           ref={listRef}
           data={data}
@@ -95,16 +85,6 @@ export default function App() {
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: "#000" },
   flex: { flex: 1 },
-  toolbar: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: "#333",
-  },
-  toolbarText: { color: "#fff", fontSize: 14, fontWeight: "600" },
   listContent: { paddingHorizontal: 12, paddingVertical: 12, gap: 12 },
   userRow: { alignSelf: "flex-end", maxWidth: "80%", alignItems: "flex-end" },
   userBubble: { backgroundColor: "#34d399", paddingHorizontal: 14, paddingVertical: 10, borderRadius: 14 },
