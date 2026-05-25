@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "ll-menu-overlap",
+    "slug": "legend-list-menu-overlap",
+    "version": "1.0.0",
+    "newArchEnabled": true,
+    "ios": {
+      "bundleIdentifier": "com.example.llmenuoverlap",
+      "deploymentTarget": "26.0"
+    },
+    "android": {
+      "package": "com.example.llmenuoverlap"
+    },
+    "plugins": [
+      "expo-dev-client",
+      "react-native-keyboard-controller"
+    ]
+  }
+}
